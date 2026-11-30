@@ -388,12 +388,11 @@ let selected = null;
 
 function select(row, col, el) {
     selected = { row, col, el };
-    selected.el.classList.add('selected');
+    selected.el.classList.add('active');
 }
 
 function clearSelection() {
     if (selected) {
-        selected.el.classList.remove('selected');
         selected.el.classList.remove('active');
     }
     selected = null;
@@ -450,8 +449,6 @@ boardElement.addEventListener('click', (e) => {
     const el = e.target.closest('.char-card');  // click vao <img> van nhan data cua <button>
     if (!el) return;
     
-    el.classList.add('active')
-    
     const row = Number(el.dataset.row);
     const col = Number(el.dataset.col);
     
@@ -479,11 +476,19 @@ boardElement.addEventListener('click', (e) => {
         removePair(selected, { row, col, el });
         clearSelection();
 
+        setTimeout(() => {
+            // Drop Cells
+            applyGravityDown();
+            syncBoardToDOM();
+
+            if (!findMove()) {
+                shuffleBoard();
+            }
+        }, 250);
+
         // Kiểm tra clear bảng
         if (isBoardCleared()) {
-            setTimeout(() => alert('Bạn đã thắng!'), 450);
-        } else if (!findMove()) {
-            setTimeout(shuffleBoard, 450);   // đợi đường nối vẽ xong rồi mới xáo
+            alert('Bạn đã thắng!');
         }
         
     } else {
@@ -553,4 +558,44 @@ function showHint() {
         getCard(...move.a).classList.remove('hint');
         getCard(...move.b).classList.remove('hint');
     }, 800);
+}
+
+
+// <====================== GRAVITY ======================>
+function applyGravityDown() {
+    const moves = [];
+
+    for (let c = 1; c <= boardWidth; c++) {
+        let lowestGap = boardHeight;
+
+        for (let r = boardHeight; r >= 1; r--) {
+            if (board[r][c] === 0) continue;
+
+            if (r != lowestGap) {
+                board[lowestGap][c] = board[r][c];
+                board[r][c] = 0;
+                moves.push({c, from: r, to: lowestGap});
+            }
+            
+            lowestGap--;
+        }
+    }
+}
+
+function syncBoardToDOM() {
+    for (let r = 1; r <= boardHeight; r++) {
+        for (let c = 1; c <= boardWidth; c++) {
+            const card = getCard(r, c);
+            const val  = board[r][c];
+
+            if (val == 0) {
+                card.style.visibility = 'hidden';
+            } else {
+                card.style.visibility = 'visible';
+                setCardImg(r, c, val);
+            }
+
+            clearSelection();
+        }
+    }
 }
