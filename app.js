@@ -1,5 +1,5 @@
 
-const boardWidth = 16;
+const boardWidth  = 16;
 const boardHeight = 9;
 
 const boardElement = document.getElementById('board');
@@ -187,16 +187,12 @@ const character = {
 
 const charKeys = Object.keys(character);
 
+let stage = 1;
+
 
 let board = Array.from({length: boardHeight + 2}, () => {
     return Array(boardWidth + 2).fill(0);
 });
-
-for (let i=1; i <= boardHeight; i++) {
-    for (let j=1; j <= boardWidth; j++) {
-        board[i][j] = 1;
-    }
-}
 
 console.log(board);
 console.log(board.length);
@@ -231,6 +227,11 @@ function shuffle(arr) {
 
 
 function fillBoardRandom() {
+    for (let r=1; r <= boardHeight; r++) {
+        for (let c=1; c <= boardWidth; c++) {
+            board[r][c] = 1;
+        }
+    }
     boardElement.replaceChildren();
     let charsList = getRandomPairs();
 
@@ -478,8 +479,10 @@ boardElement.addEventListener('click', (e) => {
 
         setTimeout(() => {
             // Drop Cells
-            applyGravityDown();
-            syncBoardToDOM();
+            if (stage == 2) {
+                applyGravityDown();
+                syncBoardToDOM();
+            }
 
             if (!findMove()) {
                 shuffleBoard();
@@ -488,7 +491,11 @@ boardElement.addEventListener('click', (e) => {
 
         // Kiểm tra clear bảng
         if (isBoardCleared()) {
-            alert('Bạn đã thắng!');
+            if (stage < 9) {
+                stage++;
+                fillBoardRandom();
+            }
+            console.log(isBoardCleared());
         }
         
     } else {
