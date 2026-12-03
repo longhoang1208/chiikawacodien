@@ -136,3 +136,45 @@ body {
         rgba(49, 49, 94, 0.845)
     );
 }
+
+
+#announce {
+    display: none;
+
+    flex-direction: column;
+    position: absolute;
+    
+    top: 30vh;
+
+    width: 50vw;
+    height: 30vh;
+
+    align-items: center;
+
+    background: linear-gradient(
+        rgb(39, 39, 73),
+        rgb(48, 48, 77)
+    );
+    border-radius: 1em;
+}
+
+#announce > h2 {
+    font-size: 2em;
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgb(255, 228, 72);
+}
+
+#announce > button {
+    width: 70%;
+    height: 20%;
+
+    background: linear-gradient(
+        rgb(255, 232, 116),
+        rgb(243, 188, 87),
+        rgb(160, 121, 49)
+    );
+    border-radius: .5em;
+    border: none;
+
+    box-shadow: 0 0 .3em rgb(243, 173, 52);
+}

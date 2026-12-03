@@ -8,6 +8,11 @@ const pathLayer = document.getElementById('path-layer');
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
+
+const announceElement = document.getElementById("announce");
+const announcement = document.querySelector("#announce > h2");
+announceElement.style.display = "none";
+
 const character = {
     aoko: {
         path: "./characters/aoko.png",
@@ -226,7 +231,7 @@ function shuffle(arr) {
 }
 
 
-function fillBoardRandom() {
+function renderNewBoard() {
     for (let r=1; r <= boardHeight; r++) {
         for (let c=1; c <= boardWidth; c++) {
             board[r][c] = 1;
@@ -262,7 +267,11 @@ function fillBoardRandom() {
     }
 }
 
-fillBoardRandom();
+renderNewBoard();
+if (!findMove()) {
+    setTimeout(shuffleBoard(), 450);
+}
+
 console.log(board);
 
 
@@ -492,8 +501,9 @@ boardElement.addEventListener('click', (e) => {
         // Kiểm tra clear bảng
         if (isBoardCleared()) {
             if (stage < 9) {
+                announcement.textContent = `Finished Stage ${stage}`;
+                announceElement.style.display = "flex"
                 stage++;
-                fillBoardRandom();
             }
             console.log(isBoardCleared());
         }
@@ -605,4 +615,10 @@ function syncBoardToDOM() {
             clearSelection();
         }
     }
+}
+
+
+function nextStage() {
+    renderNewBoard();
+    announceElement.style.display = "none"
 }
