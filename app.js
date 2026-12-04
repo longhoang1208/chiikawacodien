@@ -456,7 +456,7 @@ function isBoardCleared() {
 
 
 boardElement.addEventListener('click', (e) => {
-    const el = e.target.closest('.char-card');  // click vao <img> van nhan data cua <button>
+    const el = e.target.closest('.char-card');  // click on <img> still get data of <button>
     if (!el) return;
     
     const row = Number(el.dataset.row);
@@ -620,5 +620,8 @@ function syncBoardToDOM() {
 
 function nextStage() {
     renderNewBoard();
+    if (!findMove()) {
+        setTimeout(shuffleBoard(), 450);
+    }
     announceElement.style.display = "none"
 }

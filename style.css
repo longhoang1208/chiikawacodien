@@ -152,16 +152,21 @@ body {
     align-items: center;
 
     background: linear-gradient(
-        rgb(39, 39, 73),
+        rgb(30, 30, 66),
         rgb(48, 48, 77)
     );
     border-radius: 1em;
+    box-shadow: 0 0 3em rgb(28, 28, 33);
+
 }
 
 #announce > h2 {
     font-size: 2em;
     font-family: Arial, Helvetica, sans-serif;
-    color: rgb(255, 228, 72);
+    color: rgb(255, 224, 47);
+    text-shadow:
+        0 0 1em rgba(255, 213, 108, 0.7),
+        0 0 2em rgba(255, 213, 108, 0.5)
 }
 
 #announce > button {
@@ -169,12 +174,16 @@ body {
     height: 20%;
 
     background: linear-gradient(
-        rgb(255, 232, 116),
-        rgb(243, 188, 87),
+        rgb(255, 224, 72),
+        rgb(255, 206, 60),
         rgb(160, 121, 49)
     );
     border-radius: .5em;
     border: none;
 
-    box-shadow: 0 0 .3em rgb(243, 173, 52);
+    box-shadow: 0 0 .6em rgb(193, 126, 11);
+}
+
+#announce > button:hover {
+    cursor: pointer;
 }
