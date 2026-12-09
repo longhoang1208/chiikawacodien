@@ -1,4 +1,4 @@
-
+let stage = 1;
 const boardWidth  = 16;
 const boardHeight = 9;
 
@@ -191,8 +191,6 @@ const character = {
 };
 
 const charKeys = Object.keys(character);
-
-let stage = 1;
 
 
 let board = Array.from({length: boardHeight + 2}, () => {
@@ -487,9 +485,23 @@ boardElement.addEventListener('click', (e) => {
         clearSelection();
 
         setTimeout(() => {
-            // Drop Cells
             if (stage == 2) {
-                applyGravityDown();
+                pullDown();
+                syncBoardToDOM();
+            } else if (stage == 3) {
+                pullUp();
+                syncBoardToDOM();
+            } else if (stage == 4) {
+                pullLeft();
+                syncBoardToDOM();
+            } else if (stage == 5) {
+                pullRight();
+                syncBoardToDOM();
+            } else if (stage == 6) {
+                pullCenter();
+                syncBoardToDOM();
+            } else if (stage == 7) {
+                pullMiddle();
                 syncBoardToDOM();
             }
 
@@ -578,23 +590,145 @@ function showHint() {
 }
 
 
-// <====================== GRAVITY ======================>
-function applyGravityDown() {
-    const moves = [];
-
+// <====================== PULL DOWN ======================>
+function pullDown() {
     for (let c = 1; c <= boardWidth; c++) {
-        let lowestGap = boardHeight;
+        let bottomGap = boardHeight;
 
         for (let r = boardHeight; r >= 1; r--) {
             if (board[r][c] === 0) continue;
 
-            if (r != lowestGap) {
-                board[lowestGap][c] = board[r][c];
+            if (r != bottomGap) {
+                board[bottomGap][c] = board[r][c];
                 board[r][c] = 0;
-                moves.push({c, from: r, to: lowestGap});
             }
             
-            lowestGap--;
+            bottomGap--;
+        }
+    }
+}
+
+
+// <====================== PULL UP ======================>
+function pullUp() {
+    for (let c = 1; c <= boardWidth; c++) {
+        let topGap = 1;
+
+        for (let r = 1; r <= boardHeight; r++) {
+            if (board[r][c] === 0) continue;
+
+            if (r != topGap) {
+                board[topGap][c] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            topGap++;
+        }
+    }
+}
+
+
+// <====================== PULL LEFT ======================>
+function pullLeft() {
+    for (let r = 1; r <= boardHeight; r++) {
+        let leftGap = 1;
+
+        for (let c = 1; c <= boardWidth; c++) {
+            if (board[r][c] === 0) continue;
+
+            if (c != leftGap) {
+                board[r][leftGap] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            leftGap++;
+        }
+    }
+}
+
+
+// <====================== PULL RIGHT ======================>
+function pullRight() {
+    for (let r = 1; r <= boardHeight; r++) {
+        let rightGap = boardWidth;
+
+        for (let c = boardWidth; c >= 1; c--) {
+            if (board[r][c] === 0) continue;
+
+            if (c != rightGap) {
+                board[r][rightGap] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            rightGap--;
+        }
+    }
+}
+
+
+// <====================== >>> PULL CENTER <<< ======================>
+function pullCenter() {    
+    for (let r = 1; r <= boardHeight; r++) {
+        let leftGap = Math.floor(boardWidth/2) + 1;
+        let rightGap = Math.floor(boardWidth/2);
+        
+        // from LEFT to CENTER >>>
+        for (let c = Math.floor(boardWidth/2); c >= 1; c--) {
+            if (board[r][c] === 0) continue;
+
+            if (c != rightGap) {
+                board[r][rightGap] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            rightGap--;
+        }
+
+        // from RIGHT to CENTER <<<
+        for (let c = Math.floor(boardWidth/2) + 1; c <= boardWidth; c++) {
+            if (board[r][c] === 0) continue;
+
+            if (c != leftGap) {
+                board[r][leftGap] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            leftGap++;
+        }
+    }
+}
+
+
+//                          ↓↓↓↓↓↓↓↓↓
+// <====================== PULL MIDDLE ======================>
+//                          ↑↑↑↑↑↑↑↑↑
+function pullMiddle() {    
+    for (let c = 1; c <= boardWidth; c++) {
+        let topGap = Math.floor(boardHeight/2) + 1;
+        let bottomGap = Math.floor(boardHeight/2);
+        
+        // from TOP to MIDDLE ↓↓↓
+        for (let r = Math.floor(boardHeight/2); r >= 1; r--) {
+            if (board[r][c] === 0) continue;
+
+            if (r != bottomGap) {
+                board[bottomGap][c] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            bottomGap--;
+        }
+
+        // from BOTTOM to MIDDLE ↑↑↑
+        for (let r = Math.floor(boardHeight/2) + 1; r <= boardHeight; r++) {
+            if (board[r][c] === 0) continue;
+
+            if (r != topGap) {
+                board[topGap][c] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            topGap++;
         }
     }
 }
