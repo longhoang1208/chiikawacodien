@@ -453,80 +453,6 @@ function isBoardCleared() {
 }
 
 
-boardElement.addEventListener('click', (e) => {
-    const el = e.target.closest('.char-card');  // click on <img> still get data of <button>
-    if (!el) return;
-    
-    const row = Number(el.dataset.row);
-    const col = Number(el.dataset.col);
-    
-    if (board[row][col] === 0) return;
-    
-    // Click on not-selected cell -> select this cell
-    if (!selected) {
-        select(row, col, el);
-        return;
-    }
-    
-    // Click on selected cell -> unselect this cell
-    if (selected.row === row && selected.col === col) {
-        clearSelection();
-        return;
-    }
-    
-    // <-------------------- Check 2 selected cells -------------------- >
-    //              The selected cell                       Current cell
-    const is_Same = board[selected.row][selected.col] === board[row][col];
-    const path = is_Same ? canConnect([selected.row, selected.col], [row, col]) : null;
-    
-    if (path) {
-        drawPath(path);
-        removePair(selected, { row, col, el });
-        clearSelection();
-
-        setTimeout(() => {
-            if (stage == 2) {
-                pullDown();
-                syncBoardToDOM();
-            } else if (stage == 3) {
-                pullUp();
-                syncBoardToDOM();
-            } else if (stage == 4) {
-                pullLeft();
-                syncBoardToDOM();
-            } else if (stage == 5) {
-                pullRight();
-                syncBoardToDOM();
-            } else if (stage == 6) {
-                pullCenter();
-                syncBoardToDOM();
-            } else if (stage == 7) {
-                pullMiddle();
-                syncBoardToDOM();
-            }
-
-            if (!findMove()) {
-                shuffleBoard();
-            }
-        }, 250);
-
-        // Kiểm tra clear bảng
-        if (isBoardCleared()) {
-            if (stage < 9) {
-                announcement.textContent = `Finished Stage ${stage}`;
-                announceElement.style.display = "flex"
-                stage++;
-            }
-            console.log(isBoardCleared());
-        }
-        
-    } else {
-        clearSelection();
-        select(row, col, el);
-    }
-})
-
-
 // <====================== SHUFFLE BOARD ======================>
 // val -> key (để từ giá trị trong ma trận tìm lại đường dẫn ảnh)
 const keyByVal = {};
@@ -752,6 +678,7 @@ function syncBoardToDOM() {
 }
 
 
+// NEXT-STAGE button onclick
 function nextStage() {
     renderNewBoard();
     if (!findMove()) {
@@ -759,3 +686,81 @@ function nextStage() {
     }
     announceElement.style.display = "none"
 }
+
+
+// <====================== CELL CLICKED EVENT ======================>
+boardElement.addEventListener('click', (e) => {
+    const el = e.target.closest('.char-card');  // click on <img> still get data of <button>
+    if (!el) return;
+    
+    const row = Number(el.dataset.row);
+    const col = Number(el.dataset.col);
+    
+    if (board[row][col] === 0) return;
+    
+    // Click on not-selected cell -> select this cell
+    if (!selected) {
+        select(row, col, el);
+        return;
+    }
+    
+    // Click on selected cell -> unselect this cell
+    if (selected.row === row && selected.col === col) {
+        clearSelection();
+        return;
+    }
+    
+    // <-------------------- Check 2 selected cells -------------------- >
+    //              Previously selected cell              Current cell
+    const is_Same = board[selected.row][selected.col] === board[row][col];
+    const path = is_Same ? canConnect([selected.row, selected.col], [row, col]) : null;
+    
+    // If can connect
+    if (path) {
+        drawPath(path);
+        removePair(selected, { row, col, el });
+        clearSelection();
+
+        setTimeout(() => {
+            // Check stage's pull direction
+            if (stage == 2) {
+                pullDown();
+                syncBoardToDOM();
+            } else if (stage == 3) {
+                pullUp();
+                syncBoardToDOM();
+            } else if (stage == 4) {
+                pullLeft();
+                syncBoardToDOM();
+            } else if (stage == 5) {
+                pullRight();
+                syncBoardToDOM();
+            } else if (stage == 6) {
+                pullCenter();
+                syncBoardToDOM();
+            } else if (stage == 7) {
+                pullMiddle();
+                syncBoardToDOM();
+            }
+
+            // Shuffle board if legal move is invalid
+            if (!findMove()) {
+                shuffleBoard();
+            }
+        }, 250);
+
+        // Check if board is cleared
+        if (isBoardCleared()) {
+            if (stage < 9) {
+                announcement.textContent = `Finished Stage ${stage}`;
+                announceElement.style.display = "flex"
+                stage++;
+            }
+            console.log(isBoardCleared());
+        }
+        
+    } else {
+        clearSelection();
+        select(row, col, el);
+    }
+})
