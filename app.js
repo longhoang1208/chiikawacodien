@@ -659,6 +659,73 @@ function pullMiddle() {
     }
 }
 
+// <====================== <<< STRETCH HORIZONTALLY >>> ======================>
+function stretchHorizontally() {
+    for (let r = 1; r <= boardHeight; r++) {
+        let leftGap = 1;
+        let rightGap = boardWidth;
+        
+        // from CENTER to RIGHT >>>
+        for (let c = boardWidth; c >= Math.floor(boardWidth/2) + 1; c--) {
+            if (board[r][c] === 0) continue;
+
+            if (c != rightGap) {
+                board[r][rightGap] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            rightGap--;
+        }
+
+        // from CENTER to LEFT <<<
+        for (let c = 1; c <= Math.floor(boardWidth/2); c++) {
+            if (board[r][c] === 0) continue;
+
+            if (c != leftGap) {
+                board[r][leftGap] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            leftGap++;
+        }
+    }
+}
+
+
+//                              ↑↑↑↑↑↑↑↑↑
+// <====================== STRETCH VERTICALLY ======================>
+//                              ↓↓↓↓↓↓↓↓↓
+function stretchVertically() {    
+    for (let c = 1; c <= boardWidth; c++) {
+        let topGap = 1;
+        let bottomGap = boardHeight;
+        
+        // from MIDDLE to BOTTOM ↓↓↓
+        for (let r = boardHeight; r >= Math.floor(boardHeight/2) + 1; r--) {
+            if (board[r][c] === 0) continue;
+
+            if (r != bottomGap) {
+                board[bottomGap][c] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            bottomGap--;
+        }
+
+        // from MIDDLE to TOP ↑↑↑
+        for (let r = 1; r <= Math.floor(boardHeight/2); r++) {
+            if (board[r][c] === 0) continue;
+
+            if (r != topGap) {
+                board[topGap][c] = board[r][c];
+                board[r][c] = 0;
+            }
+            
+            topGap++;
+        }
+    }
+}
+
 function syncBoardToDOM() {
     for (let r = 1; r <= boardHeight; r++) {
         for (let c = 1; c <= boardWidth; c++) {
@@ -740,6 +807,12 @@ boardElement.addEventListener('click', (e) => {
                 syncBoardToDOM();
             } else if (stage == 7) {
                 pullMiddle();
+                syncBoardToDOM();
+            } else if (stage == 8) {
+                stretchHorizontally();
+                syncBoardToDOM();
+            } else if (stage == 9) {
+                stretchVertically();
                 syncBoardToDOM();
             }
 
