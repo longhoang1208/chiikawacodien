@@ -16,6 +16,27 @@ body {
 }
 
 
+#timer {
+    width: fit-content;
+    height: fit-content;
+
+    background-color: black;
+    border-radius: .5rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: .1em .2em;
+}
+
+#remain-time {
+    color: white;
+    font-size: 2cqw;
+    font-family: monospace;
+}
+
+
 #board-wrapper {
     position: relative;
 }
@@ -52,7 +73,7 @@ body {
     flex-direction: column;
 
     gap: 0.1em;
-    margin-top: 5vh;
+    margin-top: 2vh;
 }
 
 .row {

@@ -192,6 +192,10 @@ const character = {
 
 const charKeys = Object.keys(character);
 
+const timerElement = document.querySelector("#timer")
+const remainTimeEl = timerElement.querySelector("#remain-time")
+let gameOver = false;
+
 
 let board = Array.from({length: boardHeight + 2}, () => {
     return Array(boardWidth + 2).fill(0);
@@ -263,6 +267,8 @@ function renderNewBoard() {
 
         boardElement.append(rowElement);
     }
+
+    countDown(5);
 }
 
 renderNewBoard();
@@ -752,6 +758,31 @@ function nextStage() {
         setTimeout(shuffleBoard(), 450);
     }
     announceElement.style.display = "none"
+}
+
+
+function countDown(seconds) {
+    let remain = seconds;
+
+    function render() {
+        const minutes = String(Math.floor(remain / 60)).padStart(2, '0');
+        const secs = String(remain % 60).padStart(2, '0');
+        remainTimeEl.textContent = `${minutes}:${secs}`;
+    }
+
+    render();
+
+    const timer = setInterval(() => {
+        remain--;
+        render();
+
+        if (remain <= 0) {
+            clearInterval(timer);
+            remainTimeEl.textContent = "00:00";
+            renderNewBoard();
+        }
+
+    }, 1000);
 }
 
 
