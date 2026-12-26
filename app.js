@@ -10,7 +10,8 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 
 
 const announceElement = document.getElementById("announce");
-const announcement = document.querySelector("#announce > h2");
+const announcement = announceElement.querySelector("h2");
+const announceButton = announceElement.querySelector("button");
 announceElement.style.display = "none";
 
 const character = {
@@ -194,7 +195,8 @@ const charKeys = Object.keys(character);
 
 const timerElement = document.querySelector("#timer")
 const remainTimeEl = timerElement.querySelector("#remain-time")
-let gameOver = false;
+const stageTime = 60 * 5;
+let finishedStage = false;
 
 
 let board = Array.from({length: boardHeight + 2}, () => {
@@ -268,7 +270,8 @@ function renderNewBoard() {
         boardElement.append(rowElement);
     }
 
-    countDown(5);
+    finishedStage = false;
+    countDown(stageTime);
 }
 
 renderNewBoard();
@@ -773,13 +776,19 @@ function countDown(seconds) {
     render();
 
     const timer = setInterval(() => {
-        remain--;
+        if (!finishedStage) {
+            remain--;
+        } else {
+            clearInterval(timer);
+        }
         render();
 
         if (remain <= 0) {
             clearInterval(timer);
             remainTimeEl.textContent = "00:00";
-            renderNewBoard();
+            announcement.textContent = "Time Out";
+            announceButton.textContent = "Play Again"
+            announceElement.style.display = "flex";
         }
 
     }, 1000);
@@ -855,9 +864,13 @@ boardElement.addEventListener('click', (e) => {
 
         // Check if board is cleared
         if (isBoardCleared()) {
+            finishedStage = true;
             if (stage < 9) {
+
                 announcement.textContent = `Finished Stage ${stage}`;
-                announceElement.style.display = "flex"
+                announceButton.textContent = "Next Stage";
+                announceElement.style.display = "flex";
+                
                 stage++;
             }
             console.log(isBoardCleared());
