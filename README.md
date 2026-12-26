@@ -18,4 +18,19 @@ Each stage, cells have different behaviors.
 Cells stay at their positions.
 
 ## Drop down
-After a cell being cleared, the other cells above it drop down.
+After a cell being cleared, the other cells above it will be dropped down.
+
+## Pull up
+After a cell being cleared, the other cells below it will be pulled up.
+
+## Pull left
+After a cell being cleared, the other cells on its right will be pulled left.
+
+## Pull right
+After a cell being cleared, the other cells on its left will be pulled right.
+
+## Pull center
+After a cell being cleared, the other cells on its left and its right will be pulled toward the board's center.
+
+## Pull middle
+After a cell being cleared, the other cells above it and below it will be pulled to the middle of the board.
