@@ -6,11 +6,11 @@ Each stage, cells have different behaviors.
 
 1. [Stable](#stable)
 2. [Drop Down](#drop-down)
-3. [Pull Up](#)
-4. [Pull Left](#)
-5. [Pull Right](#)
-6. [Pull Center](#)
-7. [Pull Middle](#)
+3. [Pull Up](#pull-up)
+4. [Pull Left](#pull-left)
+5. [Pull Right](#pull-right)
+6. [Pull Center](#pull-center)
+7. [Pull Middle](#pull-middle)
 8. [Stretch Horizontally](#)
 9. [Stretch Vertically](#)
 
@@ -34,3 +34,9 @@ After a cell being cleared, the other cells on its left and its right will be pu
 
 ## Pull middle
 After a cell being cleared, the other cells above it and below it will be pulled to the middle of the board.
+
+## Stretch horizontally
+Cells will be separated at the center of the board and pulled to the left and right sides.
+
+## Stretch vertically
+Cells will be separated at the middle of the board and pulled to the top and bottom sides.
